@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-221606-C274-CentralWeightingsOfLatticeWalks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d9c1638d95cd15b289801c9bf1c0b1612a6dd54222627713aeb10f9de8336191",
+      "source": {
+        "revision": "09b02a6ca28594f79d00c9c6b58279151e0573c0",
+        "path": "README.md",
+        "sha256": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a",
+        "authors": [
+          "Julien Courtiel",
+          "Stephen Melczer",
+          "Marni Mishna",
+          "Kilian Raschel"
+        ],
+        "locator": "Printed page 30, Section 5.6.1, Conjecture 21.",
+        "prior_credit": "Courtiel, Melczer, Mishna and Raschel posed Conjecture 21 in the cited version. Trureturing gives a formal refutation using five steps in dimension three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Suppose the generating functions for weighted and unweighted walks from the origin satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t)\n$$\nfor real constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$. Coefficient by coefficient, the hypothesis is\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{for all }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$\nMust the weighting $a$ be central and satisfy the following formula for every $s\\in S$ with the same constants?\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\nHere $\\pi_k(s)$ is the signed integer in the $k$th coordinate of $s$, so the powers in this last formula are integer powers.",
+          "title": "Conjecture 21 on central weightings of lattice walks",
+          "value": "The conjecture asks whether the generating function for walks from the origin determines the weight of every step through the same rescaling."
+        },
+        "zh": {
+          "statement": "设从原点出发的加权与无权格路生成函数满足\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t),\n$$\n其中 $\\alpha_1,\\ldots,\\alpha_d,\\beta$ 为实常数。逐项比较系数，前件即\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{对所有 }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$\n权重 $a$ 是否必为中心权重，并且用同一组缩放常数对每个 $s\\in S$ 满足下式？\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\n这里 $\\pi_k(s)$ 是步向量 $s$ 的第 $k$ 个坐标，可以为负，因此最后一式使用整数幂。",
+          "title": "格路中心权重猜想 21",
+          "value": "猜想考察从原点出发的格路生成函数能否通过同一组缩放常数确定每个步向量的权重。"
+        }
+      }
+    }
+  }
 }
