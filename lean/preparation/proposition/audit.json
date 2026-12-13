@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty step set has one length-zero origin walk and no positive-length words. In dimension zero the point type has one point and the coordinate product is empty.",
+      "clause": "step-set-and-weights",
+      "conclusion": "The conclusion applies to this same step set and weighting under the stated series rescaling.",
+      "definitions": "A point has one integer coordinate for each element of Fin d. The step type is the membership subtype of the finite set S.",
+      "dependencies": "Paper p. 1 for the finite step-set model and p. 23, §5.1 for arbitrary dimension, integer steps and positive weights.",
+      "hypotheses": "Each weight is a strictly positive real number. The source permits any finite step set, including ones whose steps are invisible from the origin.",
+      "nonvacuity": "For a nonempty example, the one-dimensional set consisting of the positive unit step with weight two satisfies the hypothesis with spatial scale two and time scale one.",
+      "quantifiers": "The outer binders range over the dimension, the finite set of steps and every weighting on those steps.",
+      "scope_and_credit": "The any-step-set wording is from Conjecture 21 of Courtiel, Melczer, Mishna and Raschel, p. 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has weight one, endpoint equal to its start and one vertex. An initial point outside the orthant gives an illegal word even at length zero.",
+      "clause": "legal-walks-and-weights",
+      "conclusion": "These definitions supply the walks, endpoints and weights used in both the origin series and the centrality test.",
+      "definitions": "The vertex list is the scan of successive vector additions and the endpoint is the final sum with the starting point. Weight is the product of the individual step weights with multiplicity.",
+      "dependencies": "Definition 12 and Eqs. (34) and (35), with the step weights of §5.1.",
+      "hypotheses": "All vertices of each legal word lie in the nonnegative orthant, including its starting and final vertices.",
+      "nonvacuity": "Every point of the orthant admits its empty walk and any finite step word admits a legal translate by a sufficiently large starting vector.",
+      "quantifiers": "For each finite word over S and each starting lattice point, legality checks every vertex.",
+      "scope_and_credit": "Walk and weight definitions connect the authors’ orthant model and their unrestricted start in the centrality clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unreachable tuple contributes zero. At length zero the coefficient is one at the origin and zero elsewhere.",
+      "clause": "origin-coefficients",
+      "conclusion": "The coefficient of the indexed monomial is the weighted sum or the corresponding unweighted count.",
+      "definitions": "A function from Fin n to the step subtype enumerates a word once. Its product contributes only for a legal origin walk to the indexed endpoint. Unit weights count those same walks.",
+      "dependencies": "Paper p. 28, §5.4, Eqs. (34) and (35).",
+      "hypotheses": "The weighted and unit-weight series use the same step set, initial origin, endpoint index and time degree.",
+      "nonvacuity": "The length-zero coefficient at the origin is one for every choice of positive step weights.",
+      "quantifiers": "There is one coefficient for each nonnegative endpoint tuple and each nonnegative length. The sum ranges over all words of that length.",
+      "scope_and_credit": "This is the coefficient description of the authors’ two series in Conjecture 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The spatial and time powers here have natural exponents, including exponent zero. Unreachable indices satisfy the equation by zero on both sides.",
+      "clause": "series-rescaling",
+      "conclusion": "This identity is the antecedent. Every satisfying choice of scalars passes to the conclusion.",
+      "definitions": "Formal equality after rescaling multiplies each coefficient of Q by the product of the spatial scalars to the endpoint exponents and by the time scalar to the length.",
+      "dependencies": "Paper p. 29, Eq. (36), and the antecedent printed on p. 30.",
+      "hypotheses": "The only equation required is the weighted origin series equaling the rescaled unit-weight series.",
+      "nonvacuity": "Unit weights with all scalars one always satisfy every coefficient equation. The upstream counterexample satisfies it with a positive weight assignment that is unequal to the unit assignment.",
+      "quantifiers": "The condition is simultaneous over every nonnegative endpoint tuple and every nonnegative length for the fixed real scalars.",
+      "scope_and_credit": "Conjecture 21 asks for the converse implication to the one in Proposition 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting vertex and the endpoint can lie on the boundary. Empty words agree automatically. Translating any two finite paths with common endpoints into the orthant preserves their weights and comparisons.",
+      "clause": "centrality",
+      "conclusion": "The weighting must be central as the first conjunct of the consequent.",
+      "definitions": "Centrality is equality of their products of step weights whenever their lengths and final vertices agree.",
+      "dependencies": "Definition 12 on p. 23 and the first conclusion on p. 30.",
+      "hypotheses": "Both walks are legal and share their start, endpoint and length. The centrality test takes all starts even though the series uses only the origin.",
+      "nonvacuity": "In the upstream witness two legal six-step loops from an interior lattice point return to that point with distinct weights.",
+      "quantifiers": "All pairs of legal words from each common starting lattice point are compared.",
+      "scope_and_credit": "The authors ask for full centrality with an arbitrary common starting point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero base, a negative exponent gives a reciprocal. Lean defines zero to a negative exponent as zero. If a zero base meets a negative coordinate, the required product is zero and cannot equal a positive weight. This enforces ordinary definedness in the asserted equality.",
+      "clause": "step-weight-formula",
+      "conclusion": "The weight equals the time scalar times the product of the spatial scalars to the signed step coordinates.",
+      "definitions": "Each exponent is the signed integer coordinate of that step and the product ranges over all spatial coordinates.",
+      "dependencies": "Paper p. 23 defines the signed coordinates and p. 30 gives the all-step product.",
+      "hypotheses": "The step is a member of S and its weight is strictly positive in the full target.",
+      "nonvacuity": "The positive unit-step and weight-two instance satisfies the formula with the same witnessing scales. In the counterexample all scales are one and the distinguished step has weight two.",
+      "quantifiers": "For each step contained in S the weight formula uses the fixed scalars from the premise.",
+      "scope_and_credit": "The formula is the second conjunct of the original Conjecture 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The text leaves zero scales unspecified. The formal series condition allows them, and a positive-weight formula can hold only where all its integer factors are defined in the ordinary sense. The fixed counterexample uses scales one and dimension three.",
+      "clause": "forward-implication",
+      "conclusion": "The series identity implies the conjunction of centrality and the formula with those same scalars.",
+      "definitions": "The weighted walks use exactly the same finite step set as the unit-weight walks. Centrality and the step formula are the previous definitions.",
+      "dependencies": "Definition 12 and Eqs. (34) through (36) supply the model. Theorem 13 treats non-singular step sets in its own statement.",
+      "hypotheses": "A finite integer step set, positive step weights and the full coefficient identity are the stated premises.",
+      "nonvacuity": "The upstream example has legal positive-length origin walks and identical origin coefficients at all degrees. Its interior loops falsify the first conjunct, so it refutes the full implication.",
+      "quantifiers": "The source’s existential phrasing introduces witnesses to the series equality used in the conclusion. Lean states the implication for each choice of those witnesses.",
+      "scope_and_credit": "The paper poses Conjecture 21 on p. 30. The root-system case credited to Lecouvey and Tarrago, Conjecture 22, Proposition 23, the kernel consequence, and later asymptotics have distinct scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6f722d6a69e2c242706c5c91d3943a7f01445b49bfec9fba261a1e3cce10ab3",
+  "repository": "lean4human/L4H-20261213-221606-C274-CentralWeightingsOfLatticeWalks",
+  "reviewer_operation": "site-review-bC9Pye88FScp0GkWlpdzkJO-OmvWVBy5E11BRyA3viE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reading the printed conjecture together with its definitions accounts for the full finite-step-set quantification, positivity, the origin-series identity and both conclusions using the same witnesses. Coefficient equality is equivalent to formal series equality at every nonnegative multi-index. The paper attributes a root-system special case and describes related questions while posing this unrestricted statement as a conjecture. The fixed counterexample verifies the antecedent for every index and violates centrality in the same walk model.",
+  "source_digest": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a",
+  "target_id": "proposition"
+}

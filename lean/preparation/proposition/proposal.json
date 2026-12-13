@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In any dimension $d$, let $S\\subseteq\\mathbb{Z}^d$ be a finite step set and let $a$ assign a positive real weight $a_s$ to each $s\\in S$. A walk with steps $s_1,\\ldots,s_n\\in S$ starts at a lattice point and successively adds these steps. Every vertex, including the initial and final vertices, lies in the nonnegative orthant $\\mathbb{Z}_{\\ge 0}^d$. The weight of the walk is $\\prod_{j=1}^n a_{s_j}$, with empty product $1$.",
+      "id": "step-set-and-weights",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (S : Finset (Courtiel21.Point d)) (weight : Courtiel21.Step S → ℝ),\n    (∀ step, 0 < weight step) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In any dimension $d$, let $S\\subseteq\\mathbb{Z}^d$ be a finite step set and let $a$ assign a positive real weight $a_s$ to each $s\\in S$. A walk with steps $s_1,\\ldots,s_n\\in S$ starts at a lattice point and successively adds these steps. Every vertex, including the initial and final vertices, lies in the nonnegative orthant $\\mathbb{Z}_{\\ge 0}^d$. The weight of the walk is $\\prod_{j=1}^n a_{s_j}$, with empty product $1$.",
+      "id": "legal-walks-and-weights",
+      "lean_fragment": "def Courtiel21.InOrthant (point : Courtiel21.Point d) : Prop :=\n  ∀ i, 0 ≤ point i\n\n/-- The list includes the initial vertex and the vertex after each step. -/\ndef Courtiel21.vertices (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) :\n    List (Courtiel21.Point d) :=\n  word.scanl (fun point step => point + step.val) start\n\ndef Courtiel21.Legal (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) : Prop :=\n  ∀ point ∈ Courtiel21.vertices start word, Courtiel21.InOrthant point\n\ndef Courtiel21.endpoint (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) :\n    Courtiel21.Point d :=\n  word.foldl (fun point step => point + step.val) start\n\ndef Courtiel21.walkWeight (weight : Courtiel21.Step S → ℝ) (word : List (Courtiel21.Step S)) : ℝ :=\n  (word.map weight).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each endpoint $\\mathbf{i}=(i_1,\\ldots,i_d)$ and length $n$, let $C_a(\\mathbf{i},n)$ be the sum of the weights of the legal walks from the origin with that endpoint and length. Let $C_1(\\mathbf{i},n)$ be their number, equivalently the sum under unit step weights. Both coefficients are zero if there are no such walks. These are the coefficients of $x_1^{i_1}\\cdots x_d^{i_d}t^n$ in $Q_a$ and $Q$, respectively.",
+      "id": "origin-coefficients",
+      "lean_fragment": "/-- The coefficient for a given endpoint and length in the weighted origin series. -/\nnoncomputable def Courtiel21.coefficient\n    (weight : Courtiel21.Step S → ℝ) (exponent : Fin d → ℕ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → Courtiel21.Step S,\n    let word := List.ofFn f\n    if Courtiel21.Legal 0 word ∧ Courtiel21.endpoint 0 word = (fun i => (exponent i : ℤ))\n    then Courtiel21.walkWeight weight word else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the generating functions for weighted and unweighted walks from the origin satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t)\n$$\nfor real constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$. Coefficient by coefficient, the hypothesis is\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{for all }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$",
+      "id": "series-rescaling",
+      "lean_fragment": "def Courtiel21.ScalesSeries (weight : Courtiel21.Step S → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n  ∀ (exponent : Fin d → ℕ) (n : ℕ),\n    Courtiel21.coefficient weight exponent n =\n      (∏ i, α i ^ exponent i) * β ^ n *\n        Courtiel21.coefficient (S := S) (fun _ => 1) exponent n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighting is central if any two legal walks of the same length from the same arbitrary starting vertex to the same endpoint have equal weight.",
+      "id": "centrality",
+      "lean_fragment": "def Courtiel21.Central (weight : Courtiel21.Step S → ℝ) : Prop :=\n  ∀ (start : Courtiel21.Point d) (first second : List (Courtiel21.Step S)),\n    Courtiel21.Legal start first → Courtiel21.Legal start second →\n    first.length = second.length →\n    Courtiel21.endpoint start first = Courtiel21.endpoint start second →\n    Courtiel21.walkWeight weight first = Courtiel21.walkWeight weight second",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the weighting $a$ be central and satisfy the following formula for every $s\\in S$ with the same constants?\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\nHere $\\pi_k(s)$ is the signed integer in the $k$th coordinate of $s$, so the powers in this last formula are integer powers.",
+      "id": "step-weight-formula",
+      "lean_fragment": "def Courtiel21.StepFormula (weight : Courtiel21.Step S → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n  ∀ step : Courtiel21.Step S, weight step = β * ∏ i, α i ^ step.val i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the generating functions for weighted and unweighted walks from the origin satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t)\n$$\nfor real constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$. Coefficient by coefficient, the hypothesis is\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{for all }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$\nMust the weighting $a$ be central and satisfy the following formula for every $s\\in S$ with the same constants?\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\nHere $\\pi_k(s)$ is the signed integer in the $k$th coordinate of $s$, so the powers in this last formula are integer powers.",
+      "id": "forward-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (S : Finset (Courtiel21.Point d)) (weight : Courtiel21.Step S → ℝ),\n    (∀ step, 0 < weight step) →\n    ∀ (α : Fin d → ℝ) (β : ℝ), Courtiel21.ScalesSeries weight α β →\n      Courtiel21.Central weight ∧ Courtiel21.StepFormula weight α β",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09b02a6ca28594f79d00c9c6b58279151e0573c0",
+  "reading": {
+    "en": {
+      "contribution": "The coefficient formulation compares the two series at every endpoint and length. The fixed refutation exhibits a step whose weight is invisible to walks from the origin and gives two equal-length interior loops with distinct weights.",
+      "credit": "Julien Courtiel, Stephen Melczer, Marni Mishna and Kilian Raschel posed Conjecture 21 in Weighted Lattice Walks and Universality Classes. They credit Cédric Lecouvey and Pierre Tarrago for the root-system case. The later fixed formal refutation is in Trureturing.",
+      "motivation": "The origin generating function records the total weight of walks at each length and endpoint. The conjecture asks how much this information reveals about individual step weights when the generating function is a rescaling of the unweighted series.",
+      "statement": "Suppose the generating functions for weighted and unweighted walks from the origin satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t)\n$$\nfor real constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$. Coefficient by coefficient, the hypothesis is\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{for all }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$\nMust the weighting $a$ be central and satisfy the following formula for every $s\\in S$ with the same constants?\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\nHere $\\pi_k(s)$ is the signed integer in the $k$th coordinate of $s$, so the powers in this last formula are integer powers.",
+      "title": "Conjecture 21 on central weightings of lattice walks"
+    },
+    "zh": {
+      "contribution": "系数形式在每个端点和步数比较两个生成函数。固定否证给出原点格路无法观测其权重的步向量，并构造两条同起终点、同步数但权重不同的内部闭路。",
+      "credit": "Julien Courtiel、Stephen Melczer、Marni Mishna 和 Kilian Raschel 在《加权格路与普适类》中提出猜想 21。原文将根系特例归功于 Cédric Lecouvey 和 Pierre Tarrago。后续固定版本的形式化否证来自 Trureturing。",
+      "motivation": "原点格路生成函数记录每种步数和终点的格路总权重。若它由无权生成函数缩放得到，猜想询问这些信息能在多大程度上确定各个步向量的权重。",
+      "statement": "设从原点出发的加权与无权格路生成函数满足\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t),\n$$\n其中 $\\alpha_1,\\ldots,\\alpha_d,\\beta$ 为实常数。逐项比较系数，前件即\n$$\nC_a(\\mathbf{i},n)=\\left(\\prod_{k=1}^d\\alpha_k^{i_k}\\right)\\beta^n C_1(\\mathbf{i},n)\n\\qquad\\text{对所有 }(\\mathbf{i},n)\\in\\mathbb{Z}_{\\ge 0}^d\\times\\mathbb{Z}_{\\ge 0}.\n$$\n权重 $a$ 是否必为中心权重，并且用同一组缩放常数对每个 $s\\in S$ 满足下式？\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\n$$\n这里 $\\pi_k(s)$ 是步向量 $s$ 的第 $k$ 个坐标，可以为负，因此最后一式使用整数幂。",
+      "title": "格路中心权重猜想 21"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-221606-C274-CentralWeightingsOfLatticeWalks",
+  "review_scope": {
+    "boundary_cases": "The model covers the empty step set, zero dimension, the empty walk, unreachable endpoints and all boundary vertices. Endpoint and time exponents are natural, whereas step coordinates are signed integers. For positive weights, requiring the equality with Lean’s total integer powers rejects every undefined ordinary negative power of a zero base because its factor is zero.",
+    "correspondence": {
+      "conclusion": "Every legal pair with the same arbitrary start, endpoint and length has equal weight, and every step weight has the stated product form with the same real scalars.",
+      "correspondence": "The target checks formal series equality by universally comparing the monomial coefficients. It represents legal walks by finite words with all vertices in the orthant.",
+      "definitions": "Definition 12 supplies centrality. Eqs. (34) and (35) supply the unweighted count and weighted sum for every legal origin-walk endpoint and length. The signed step coordinates come from §5.1.",
+      "hypotheses": "An arbitrary finite step set in an integer lattice of arbitrary dimension, positive weights on the step set, and real witnesses to the rescaling equality of the formal origin series.",
+      "reviewer": "site-review-bC9Pye88FScp0GkWlpdzkJO-OmvWVBy5E11BRyA3viE",
+      "scope": "The source unit is the one implication in Conjecture 21. The root-system special case, neighboring conjectures, Proposition 23, the kernel discussion and finite-order questions each have their own scope.",
+      "source_statement": "Weighted Lattice Walks and Universality Classes, arXiv:1609.05839v2 dated 3 June 2017, printed p. 30, §5.6.1, Conjecture 21."
+    },
+    "dependencies": "The source evidence is Definition 12 and Eqs. (34) through (36) of the same fixed version. Proposition 18 explains the direction being reversed. The frozen statement imports Mathlib and defines the walk model directly. The later Trureturing declaration supplies a refutation.",
+    "domains": "The dimension and time degree are natural numbers. The finite step set is a subset of the integer lattice, endpoints in the origin series are indexed by nonnegative integer tuples, and the common centrality start ranges over integer lattice points with legality enforced. Step weights are positive real numbers and scales are real numbers.",
+    "nonvacuity": "Unit weights and unit scales always give the antecedent. In the fixed dimension-three example nontrivial origin walks also satisfy it with non-unit positive weights on the whole step set. The distinguished extra weight is seen by two loops from a common interior start.",
+    "preparer": "site-publication-09b02a6ca28594f79d00c9c6b58279151e0573c0",
+    "reviewer": "site-review-bC9Pye88FScp0GkWlpdzkJO-OmvWVBy5E11BRyA3viE",
+    "source_sha256": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a",
+    "target_digest": "d9c1638d95cd15b289801c9bf1c0b1612a6dd54222627713aeb10f9de8336191"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julien Courtiel",
+      "Stephen Melczer",
+      "Marni Mishna",
+      "Kilian Raschel"
+    ],
+    "locator": "Printed page 30, Section 5.6.1, Conjecture 21.",
+    "path": "README.md",
+    "prior_credit": "Courtiel, Melczer, Mishna and Raschel posed Conjecture 21 in the cited version. Trureturing gives a formal refutation using five steps in dimension three.",
+    "revision": "09b02a6ca28594f79d00c9c6b58279151e0573c0",
+    "sha256": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a"
+  },
+  "source_digest": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a",
+  "sources": {
+    "README.md": {
+      "sha256": "f6c747080da129f23e415621a0cea767e7293908fc10ffba6c9316a7ecfe758a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev Courtiel21.Point (d : ℕ) := Fin d → ℤ\nabbrev Courtiel21.Step {d : ℕ} (S : Finset (Courtiel21.Point d)) :=\n  {s : Courtiel21.Point d // s ∈ S}\n\nvariable {d : ℕ} {S : Finset (Courtiel21.Point d)}\n\ndef Courtiel21.InOrthant (point : Courtiel21.Point d) : Prop :=\n  ∀ i, 0 ≤ point i\n\n/-- The list includes the initial vertex and the vertex after each step. -/\ndef Courtiel21.vertices (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) :\n    List (Courtiel21.Point d) :=\n  word.scanl (fun point step => point + step.val) start\n\ndef Courtiel21.Legal (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) : Prop :=\n  ∀ point ∈ Courtiel21.vertices start word, Courtiel21.InOrthant point\n\ndef Courtiel21.endpoint (start : Courtiel21.Point d) (word : List (Courtiel21.Step S)) :\n    Courtiel21.Point d :=\n  word.foldl (fun point step => point + step.val) start\n\ndef Courtiel21.walkWeight (weight : Courtiel21.Step S → ℝ) (word : List (Courtiel21.Step S)) : ℝ :=\n  (word.map weight).prod\n\n/-- The coefficient for a given endpoint and length in the weighted origin series. -/\nnoncomputable def Courtiel21.coefficient\n    (weight : Courtiel21.Step S → ℝ) (exponent : Fin d → ℕ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → Courtiel21.Step S,\n    let word := List.ofFn f\n    if Courtiel21.Legal 0 word ∧ Courtiel21.endpoint 0 word = (fun i => (exponent i : ℤ))\n    then Courtiel21.walkWeight weight word else 0\n\ndef Courtiel21.ScalesSeries (weight : Courtiel21.Step S → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n  ∀ (exponent : Fin d → ℕ) (n : ℕ),\n    Courtiel21.coefficient weight exponent n =\n      (∏ i, α i ^ exponent i) * β ^ n *\n        Courtiel21.coefficient (S := S) (fun _ => 1) exponent n\n\ndef Courtiel21.Central (weight : Courtiel21.Step S → ℝ) : Prop :=\n  ∀ (start : Courtiel21.Point d) (first second : List (Courtiel21.Step S)),\n    Courtiel21.Legal start first → Courtiel21.Legal start second →\n    first.length = second.length →\n    Courtiel21.endpoint start first = Courtiel21.endpoint start second →\n    Courtiel21.walkWeight weight first = Courtiel21.walkWeight weight second\n\ndef Courtiel21.StepFormula (weight : Courtiel21.Step S → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n  ∀ step : Courtiel21.Step S, weight step = β * ∏ i, α i ^ step.val i\n\n/-- Conjecture 21 of Courtiel, Melczer, Mishna and Raschel. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (S : Finset (Courtiel21.Point d)) (weight : Courtiel21.Step S → ℝ),\n    (∀ step, 0 < weight step) →\n    ∀ (α : Fin d → ℝ) (β : ℝ), Courtiel21.ScalesSeries weight α β →\n      Courtiel21.Central weight ∧ Courtiel21.StepFormula weight α β\n",
+    "state": "preparing",
+    "target_digest": "d9c1638d95cd15b289801c9bf1c0b1612a6dd54222627713aeb10f9de8336191"
+  },
+  "target_id": "proposition"
+}
